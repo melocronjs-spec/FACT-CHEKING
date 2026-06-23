@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fact-Checking · ¿Paro armado en Córdoba y Sucre?</title>
+    <style>
+        /* ============================================================
+                   RESET Y BASE
+                   ============================================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #1a3a5c;
+            --color-secondary: #2E7D32;
+            --color-red: #C62828;
+            --color-light-gray: #f6f9fc;
+            --color-card-bg: #ffffff;
+            --color-text: #1e293b;
+            --color-text-light: #475569;
+            --shadow-card: 0 12px 40px rgba(0, 20, 40, 0.06), 0 4px 12px rgba(0, 0, 0, 0.02);
+            --shadow-hover: 0 20px 50px rgba(0, 20, 40, 0.10);
+            --radius-card: 24px;
+            --radius-sm: 14px;
+            --max-width: 1200px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f0f4f9;
+            color: var(--color-text);
+            line-height: 1.7;
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            width: 100%;
+            background: #ffffff;
+            border-radius: 48px;
+            box-shadow: 0 30px 80px rgba(0, 20, 40, 0.08);
+            padding: 3rem 3.5rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.8rem;
+            }
+            .container {
+                padding: 1.8rem 1.2rem;
+                border-radius: 32px;
+            }
+        }
+
+        /* ============================================================
+                   TIPOGRAFÍA
+                   ============================================================ */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--color-primary);
+        }
+
+        a {
+            color: var(--color-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            border-bottom-color: var(--color-secondary);
+        }
+
+        /* ============================================================
+                   BOTÓN FLOTANTE VOLVER ARRIBA
+                   ============================================================ */
+        .btn-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--color-primary);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 52px;
+            height: 52px;
+            font-size: 1.6rem;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(26, 58, 92, 0.25);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .btn-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .btn-top:hover {
+            background: var(--color-secondary);
+            transform: translateY(-4px) scale(1.05);
+        }
+
+        .btn-top svg {
+            width: 24px;
+            height: 24px;
+            fill: #fff;
+        }
+
+        /* ============================================================
+                   COMPONENTES COMUNES
+                   ============================================================ */
+        .section {
+            margin-top: 3.5rem;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.8rem;
+            border-bottom: 3px solid #eaf0f6;
+            padding-bottom: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .section-title .badge-section {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--color-secondary);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            margin-left: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .section-title .badge-section.red {
+            background: var(--color-red);
+        }
+
+        .card {
+            background: var(--color-card-bg);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            padding: 1.8rem 2.2rem;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-3px);
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================================
+                   HERO
+                   ============================================================ */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 2px solid #eef2f6;
+        }
+
+        .hero-text .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #eaf3fa;
+            padding: 0.2rem 1.2rem 0.2rem 0.8rem;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-text .brand svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--color-secondary);
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--color-primary);
+            letter-spacing: -0.03em;
+        }
+
+        .hero-text h1 span {
+            color: var(--color-secondary);
+        }
+
+        .hero-text .subhead {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--color-text-light);
+            margin-top: 0.6rem;
+            max-width: 90%;
+        }
+
+        .hero-text .veredicto-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: #fef2f2;
+            border-left: 8px solid var(--color-red);
+            border-radius: var(--radius-sm);
+            padding: 0.8rem 1.8rem 0.8rem 1.4rem;
+            margin-top: 1.8rem;
+            box-shadow: 0 4px 16px rgba(198, 40, 40, 0.10);
+        }
+
+        .hero-text .veredicto-badge .icono {
+            font-size: 2.4rem;
+            line-height: 1;
+        }
+
+        .hero-text .veredicto-badge .texto {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-text .veredicto-badge .texto .label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 700;
+            color: var(--color-red);
+        }
+
+        .hero-text .veredicto-badge .texto .veredicto {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--color-red);
+            line-height: 1.1;
+        }
+
+        .hero-text .veredicto-badge .texto .desc {
+            font-size: 0.9rem;
+            color: #7f1d1d;
+            font-weight: 500;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image .ilustracion-svg {
+            width: 100%;
+            max-width: 420px;
+            aspect-ratio: 4/3;
+            border-radius: var(--radius-card);
+            background: linear-gradient(145deg, #eaf0f6, #dce3ec);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-image .ilustracion-svg svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .hero-text h1 {
+                font-size: 2.4rem;
+            }
+            .hero-text .subhead {
+                font-size: 1rem;
+                max-width: 100%;
+            }
+            .hero-image .ilustracion-svg {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text .veredicto-badge {
+                flex-wrap: wrap;
+                padding: 0.8rem 1.2rem;
+            }
+            .hero-text .veredicto-badge .texto .veredicto {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* ============================================================
+                   FICHA TÉCNICA
+                   ============================================================ */
+        .ficha-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+            background: var(--color-light-gray);
+            border-radius: var(--radius-card);
+            padding: 1.6rem 2rem;
+            border: 1px solid #eaf0f6;
+        }
+
+        .ficha-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ficha-item .label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-weight: 700;
+            color: #64748b;
+        }
+
+        .ficha-item .value {
+            font-weight: 600;
+            color: var(--color-primary);
+            font-size: 1rem;
+        }
+
+        .ficha-item .value a {
+            font-weight: 600;
+            border-bottom: none;
+        }
+
+        .ficha-item .value a:hover {
+            border-bottom: 2px solid var(--color-secondary);
+        }
+
+        /* ============================================================
+                   AFIRMACIÓN VIRAL
+                   ============================================================ */
+        .afirmacion-card {
+            background: #f8fafc;
+            border-left: 6px solid var(--color-secondary);
+            border-radius: var(--radius-card);
+            padding: 1.8rem 2.2rem;
+            margin: 1.2rem 0;
+        }
+
+        .afirmacion-card .quote {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-start;
+        }
+
+        .afirmacion-card .quote svg {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            fill: var(--color-secondary);
+            opacity: 0.5;
+            margin-top: 0.2rem;
+        }
+
+        /* ============================================================
+                   TIMELINE
+                   ============================================================ */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            padding: 0.9rem 1.5rem;
+            background: #f8fafc;
+            border-radius: var(--radius-sm);
+            border-left: 5px solid var(--color-secondary);
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover {
+            background: #ffffff;
+            box-shadow: var(--shadow-card);
+            transform: translateX(6px);
+        }
+
+        .timeline-item .step {
+            font-weight: 800;
+            color: #ffffff;
+            background: var(--color-secondary);
+            padding: 0.1rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            margin-top: 0.1rem;
+            flex-shrink: 0;
+        }
+
+        .timeline-item .content {
+            flex: 1;
+            font-size: 0.98rem;
+            color: var(--color-text);
+        }
+
+        .timeline-item .content strong {
+            color: var(--color-primary);
+        }
+
+        /* ============================================================
+                   EVIDENCIAS (tarjetas con número)
+                   ============================================================ */
+        .evidencias-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .evidencia-card {
+            background: #ffffff;
+            border-radius: var(--radius-card);
+            padding: 1.6rem 1.8rem;
+            box-shadow: var(--shadow-card);
+            border: 1px solid #eef2f6;
+            transition: var(--transition);
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .evidencia-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-4px);
+        }
+
+        .evidencia-card .num {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--color-secondary);
+            background: #eaf3ea;
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .evidencia-card .body h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .evidencia-card .body p {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .evidencias-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================================
+                   ANÁLISIS
+                   ============================================================ */
+        .analisis-box {
+            background: #fafcff;
+            border-radius: var(--radius-card);
+            padding: 2rem 2.4rem;
+            border: 1px solid #eaf0f6;
+            font-size: 1rem;
+            color: var(--color-text);
+            line-height: 1.8;
+        }
+
+        .analisis-box p {
+            margin-bottom: 1rem;
+        }
+
+        .analisis-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .analisis-box .dropcap {
+            font-size: 3.4rem;
+            font-weight: 900;
+            color: var(--color-secondary);
+            float: left;
+            line-height: 1;
+            margin-right: 0.4rem;
+            margin-top: 0.1rem;
+            font-family: 'Inter', serif;
+        }
+
+        /* ============================================================
+                   TABLA COMPARATIVA
+                   ============================================================ */
+        .tabla-comparativa {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            border: 1px solid #eaf0f6;
+            background: #ffffff;
+        }
+
+        .tabla-comparativa .col {
+            padding: 1.4rem 1.8rem;
+        }
+
+        .tabla-comparativa .col:first-child {
+            background: #fef2f2;
+            border-right: 2px solid #eaf0f6;
+        }
+
+        .tabla-comparativa .col:last-child {
+            background: #f0f7f0;
+        }
+
+        .tabla-comparativa .col-header {
+            font-weight: 800;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .tabla-comparativa .col-header .icono {
+            font-size: 1.4rem;
+        }
+
+        .tabla-comparativa .fila {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .tabla-comparativa .fila:last-child {
+            border-bottom: none;
+        }
+
+        .tabla-comparativa .fila .label {
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .tabla-comparativa .fila .value {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+        }
+
+        .tabla-comparativa .col:first-child .fila .value {
+            color: #b71c1c;
+        }
+
+        .tabla-comparativa .col:last-child .fila .value {
+            color: #1e5e2e;
+        }
+
+        @media (max-width: 600px) {
+            .tabla-comparativa {
+                grid-template-columns: 1fr;
+            }
+            .tabla-comparativa .col:first-child {
+                border-right: none;
+                border-bottom: 2px solid #eaf0f6;
+            }
+        }
+
+        /* ============================================================
+                   RECOMENDACIONES
+                   ============================================================ */
+        .recom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .recom-card {
+            background: #ffffff;
+            border-radius: var(--radius-sm);
+            padding: 1.4rem 1.2rem;
+            box-shadow: var(--shadow-card);
+            border: 1px solid #eef2f6;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .recom-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-4px);
+        }
+
+        .recom-card svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--color-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .recom-card h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .recom-card p {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            margin-top: 0.2rem;
+        }
+
+        /* ============================================================
+                   FUENTES (sección reemplazada)
+                   ============================================================ */
+        .fuentes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .fuente-card {
+            background: #ffffff;
+            border-radius: var(--radius-card);
+            padding: 1.6rem 1.8rem;
+            box-shadow: var(--shadow-card);
+            border: 1px solid #eef2f6;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .fuente-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-4px);
+        }
+
+        .fuente-card .header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .fuente-card .header svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--color-secondary);
+            flex-shrink: 0;
+        }
+
+        .fuente-card .header .nombre {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--color-primary);
+        }
+
+        .fuente-card .tipo {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--color-primary);
+            padding: 0.1rem 0.8rem;
+            border-radius: 40px;
+            display: inline-block;
+            align-self: flex-start;
+            margin-top: -0.2rem;
+        }
+
+        .fuente-card .descripcion {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            line-height: 1.5;
+            margin: 0.2rem 0 0.4rem 0;
+        }
+
+        .fuente-card .btn-enlace {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            background: var(--color-primary);
+            color: #ffffff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            border-bottom: none;
+            align-self: flex-start;
+        }
+
+        .fuente-card .btn-enlace:hover {
+            background: var(--color-secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
+            border-bottom: none;
+        }
+
+        .fuente-card .btn-enlace svg {
+            width: 18px;
+            height: 18px;
+            fill: #ffffff;
+        }
+
+        /* ============================================================
+                   CONCLUSIÓN
+                   ============================================================ */
+        .conclusion-box {
+            background: var(--color-primary);
+            border-radius: var(--radius-card);
+            padding: 2.4rem 2.8rem;
+            color: #ffffff;
+            box-shadow: 0 12px 40px rgba(26, 58, 92, 0.20);
+        }
+
+        .conclusion-box h3 {
+            color: #ffffff;
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .conclusion-box p {
+            color: #e2e8f0;
+            font-size: 1rem;
+            margin-bottom: 0.6rem;
+            line-height: 1.7;
+        }
+
+        .conclusion-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .conclusion-box strong {
+            color: #ffffff;
+        }
+
+        /* ============================================================
+                   FOOTER
+                   ============================================================ */
+        .footer {
+            margin-top: 3.5rem;
+            padding-top: 2rem;
+            border-top: 2px solid #eef2f6;
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            text-align: center;
+        }
+
+        .footer .nota {
+            font-weight: 500;
+            color: var(--color-primary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .footer .nota strong {
+            color: var(--color-secondary);
+        }
+
+        /* ============================================================
+                   RESPONSIVE AJUSTES
+                   ============================================================ */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.3rem;
+            }
+            .card {
+                padding: 1.2rem 1.4rem;
+            }
+            .analisis-box {
+                padding: 1.4rem 1.4rem;
+            }
+            .conclusion-box {
+                padding: 1.6rem 1.4rem;
+            }
+            .ficha-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.8rem;
+                padding: 1rem 1.2rem;
+            }
+            .fuentes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .ficha-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-text h1 {
+                font-size: 1.8rem;
+            }
+            .tabla-comparativa .col {
+                padding: 1rem 1.2rem;
+            }
+        }
+
+        /* ============================================================
+                   MODO IMPRESIÓN
+                   ============================================================ */
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0.2in;
+            }
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+                padding: 1.5rem;
+                border: 1px solid #ddd;
+            }
+            .btn-top {
+                display: none !important;
+            }
+            .fade-up {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .hero-image .ilustracion-svg {
+                background: #f0f0f0;
+                border: 1px solid #ccc;
+            }
+            .tabla-comparativa .col:first-child {
+                background: #fef2f2;
+            }
+            .tabla-comparativa .col:last-child {
+                background: #f0f7f0;
+            }
+            .fuente-card .btn-enlace {
+                background: var(--color-primary);
+                color: #fff;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .conclusion-box {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .section {
+                margin-top: 2rem;
+            }
+            .card,
+            .evidencia-card,
+            .recom-card,
+            .fuente-card {
+                box-shadow: none !important;
+                border: 1px solid #ddd;
+            }
+            .timeline-item {
+                background: #f8fafc;
+                border-left-color: var(--color-secondary);
+            }
+            .veredicto-badge {
+                background: #fef2f2 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        /* ============================================================
+                   UTILIDADES
+                   ============================================================ */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-1 {
+            margin-top: 1rem;
+        }
+        .mt-2 {
+            margin-top: 2rem;
+        }
+        .mb-1 {
+            margin-bottom: 1rem;
+        }
+        .gap-1 {
+            gap: 0.5rem;
+        }
+        .inline-flex {
+            display: inline-flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ============================================================
+        BOTÓN FLOTANTE VOLVER ARRIBA
+        ============================================================ -->
+        <button class="btn-top" id="btnTop" aria-label="Volver arriba">
+            <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h4v8h8v-8h4z"/></svg>
+        </button>
+
+        <!-- ============================================================
+        HERO
+        ============================================================ -->
+        <header class="hero">
+            <div class="hero-text">
+                <div class="brand">
+                    <!-- Icono check -->
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    FACT-CHECKING
+                </div>
+                <h1>¿Es verdadero el panfleto que anunciaba un supuesto <span>paro armado</span> en Córdoba y Sucre?</h1>
+                <p class="subhead">Desinformación en redes sociales: Viralidad vs Veracidad con respecto al conflicto armado colombiano.</p>
+
+                <div class="veredicto-badge">
+                    <span class="icono">❌</span>
+                    <div class="texto">
+                        <span class="label">Veredicto</span>
+                        <span class="veredicto">FALSO</span>
+                        <span class="desc">El panfleto era apócrifo, según la Policía Nacional.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="ilustracion-svg">
+                    <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Fondo -->
+                        <rect width="400" height="300" rx="16" fill="#dce3ec" />
+
+                        <!-- Periódico -->
+                        <rect x="30" y="40" width="220" height="200" rx="6" fill="#fcfcfc" stroke="#b0bec5" stroke-width="2" />
+                        <rect x="40" y="55" width="100" height="12" rx="4" fill="#1a3a5c" />
+                        <rect x="40" y="75" width="160" height="8" rx="3" fill="#90a4ae" />
+                        <rect x="40" y="90" width="140" height="8" rx="3" fill="#90a4ae" />
+                        <rect x="40" y="105" width="120" height="8" rx="3" fill="#90a4ae" />
+                        <rect x="40" y="125" width="180" height="6" rx="3" fill="#cfd8dc" />
+                        <rect x="40" y="138" width="170" height="6" rx="3" fill="#cfd8dc" />
+                        <rect x="40" y="151" width="150" height="6" rx="3" fill="#cfd8dc" />
+                        <rect x="40" y="170" width="100" height="10" rx="4" fill="#c62828" opacity="0.8" />
+                        <rect x="40" y="188" width="130" height="6" rx="3" fill="#cfd8dc" />
+                        <rect x="40" y="200" width="110" height="6" rx="3" fill="#cfd8dc" />
+
+                        <!-- Escudo de verificación -->
+                        <circle cx="290" cy="80" r="36" fill="#2E7D32" opacity="0.15" />
+                        <circle cx="290" cy="80" r="28" fill="#2E7D32" opacity="0.25" />
+                        <circle cx="290" cy="80" r="20" fill="#2E7D32" />
+                        <path d="M283 80l5 6 10-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+
+                        <!-- Teléfono móvil -->
+                        <rect x="260" y="140" width="48" height="80" rx="8" fill="#1a3a5c" stroke="#0d2b44" stroke-width="2" />
+                        <rect x="268" y="148" width="32" height="50" rx="4" fill="#e8edf4" />
+                        <circle cx="284" cy="210" r="4" fill="#2E7D32" />
+                        <rect x="276" y="130" width="16" height="4" rx="2" fill="#2E7D32" />
+
+                        <!-- Símbolo de advertencia -->
+                        <polygon points="340,180 320,220 360,220" fill="#c62828" />
+                        <text x="340" y="214" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">!</text>
+
+                        <!-- Líneas decorativas -->
+                        <line x1="30" y1="260" x2="370" y2="260" stroke="#b0bec5" stroke-width="1" stroke-dasharray="4 4" />
+                        <text x="200" y="280" font-family="Inter, sans-serif" font-size="12" fill="#64748b" text-anchor="middle">Verificación de datos · 2025</text>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- ============================================================
+        FICHA TÉCNICA
+        ============================================================ -->
+        <section class="section fade-up">
+            <div class="ficha-grid">
+                <div class="ficha-item">
+                    <span class="label">Medio analizado</span>
+                    <span class="value"><a href="https://www.infobae.com/colombia/2025/04/22/desmienten-panfleto-sobre-supuesto-paro-armado-en-cordoba-y-sucre-pero-se-mantiene-alerta-maxima/" target="_blank">Infobae Colombia</a></span>
+                </div>
+                <div class="ficha-item">
+                    <span class="label">Autor</span>
+                    <span class="value">Daniel Esteban Reyes Espinosa</span>
+                </div>
+                <div class="ficha-item">
+                    <span class="label">Fecha</span>
+                    <span class="value">22 de abril de 2025</span>
+                </div>
+                <div class="ficha-item">
+                    <span class="label">Temas</span>
+                    <span class="value">Desinformación · Conflicto armado · Paro armado · Clan del Golfo</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        AFIRMACIÓN VIRAL
+        ============================================================ -->
+        <section class="section fade-up">
+            <div class="section-title">
+                Afirmación viral
+                <span class="badge-section">¿Qué se dijo?</span>
+            </div>
+            <div class="afirmacion-card">
+                <div class="quote">
+                    <svg viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+                    <span>“En redes sociales comenzó a circular un panfleto atribuido al Clan del Golfo anunciando un supuesto paro armado en Córdoba y Sucre.”</span>
+                </div>
+                <p style="margin-top:0.6rem; color:var(--color-text-light); font-size:0.95rem;">
+                    <strong>Contexto:</strong> La desinformación se propagó rápidamente a través de cadenas de WhatsApp y redes sociales, generando alarma en la población.
+                </p>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        PROCESO DE VERIFICACIÓN (Timeline)
+        ============================================================ -->
+        <section class="section fade-up">
+            <div class="section-title">
+                Proceso de verificación
+                <span class="badge-section">Timeline</span>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="step">1</span>
+                    <div class="content"><strong>Identificación:</strong> Se detectó la publicación viral en redes sociales y cadenas de WhatsApp.</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="step">2</span>
+                    <div class="content"><strong>Noticia base:</strong> Se consultó el artículo de <strong>Infobae Colombia</strong> del 22 de abril de 2025.</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="step">3</span>
+                    <div class="content"><strong>Contraste oficial:</strong> Se verificó con el comunicado de la <strong>Policía Nacional</strong> de Colombia.</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="step">4</span>
+                    <div class="content"><strong>Medios adicionales:</strong> Se corroboró con <strong>W Radio</strong> (7 y 22 de abril).</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="step">5</span>
+                    <div class="content"><strong>Análisis de contexto:</strong> Se revisó el informe de <strong>La Silla Vacía</strong> sobre desinformación en el conflicto.</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="step">6</span>
+                    <div class="content"><strong>Veredicto:</strong> Se emitió la conclusión de que el panfleto era <strong>falso</strong> y no provenía del Clan del Golfo.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        EVIDENCIAS
+        ============================================================ -->
+        <section class="section fade-up">
+            <div class="section-title">
+                Evidencias
+                <span class="badge-section">4 hallazgos</span>
+            </div>
+            <div class="evidencias-grid">
+                <div class="evidencia-card">
+                    <div class="num">1</div>
+                    <div class="body">
+                        <h4>La Policía confirmó que el panfleto era apócrifo</h4>
+                        <p>La institución desmintió la autenticidad del documento y señaló que no correspondía a los formatos utilizados por el Clan del Golfo.</p>
+                    </div>
+                </div>
+                <div class="evidencia-card">
+                    <div class="num">2</div>
+                    <div class="body">
+                        <h4>El lenguaje no coincidía con comunicados auténticos</h4>
+                        <p>El estilo y la terminología del panfleto presentaban inconsistencias con los comunicados reales de la organización criminal.</p>
+                    </div>
+                </div>
+                <div class="evidencia-card">
+                    <div class="num">3</div>
+                    <div class="body">
+                        <h4>Denominación incorrecta del grupo</h4>
+                        <p>El panfleto usaba “Autodefensas Gaitanistas de Colombia (AGC)”, pero actualmente el grupo se autodenomina <strong>Ejército Gaitanista de Colombia (EGC)</strong>.</p>
+                    </div>
+                </div>
+                <div class="evidencia-card">
+                    <div class="num">4</div>
+                    <div class="body">
+                        <h4>Alerta de seguridad real, pero no validaba el panfleto</h4>
+                        <p>Las autoridades mantuvieron medidas preventivas por el contexto de violencia, pero aclararon que esto no daba veracidad al documento.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        ANÁLISIS PERIODÍSTICO
+        ============================================================ -->
+        <section class="section fade-up">
+            <div class="section-title">
+                Análisis
+                <span class="badge-section">Contexto</span>
+            </div>
+            <div class="analisis-box">
+                <p>
+                    <span class="dropcap">E</span>ste caso evidencia cómo la desinformación se aprovecha de contextos de alta sensibilidad social y política. La viralidad del panfleto, que circuló masivamente en redes sociales y aplicaciones de mensajería, demuestra que la inmediatez de la información digital a menudo supera a la verificación rigurosa.
+                </p>
+                <p>
+                    <strong>¿Por qué muchas personas creyeron el contenido?</strong> Factores como el miedo generado por el conflicto armado, la credibilidad de los mensajes que apelan a fuentes no verificadas y la falta de educación mediática facilitaron la propagación del engaño. Además, el uso de un formato visual similar a comunicados oficiales otorgó una apariencia de legitimidad.
+                </p>
+                <p>
+                    <strong>Técnicas de manipulación utilizadas:</strong> Apelación al miedo, uso de logotipos y sellos que imitan a instituciones oficiales, y la explotación de un hecho real (la muerte de alias "Chirimoya") para dar contexto a la noticia falsa. Esta mezcla de verdad y ficción es una de las estrategias más efectivas en la desinformación contemporánea.
+                </p>
+                <p>
+                    <strong>La importancia del fact-checking:</strong> Este caso subraya la necesidad de contar con medios de verificación independientes y ágiles. La labor de Infobae, W Radio y la Policía Nacional permitió detener la cadena de desinformación y evitar consecuencias mayores. El periodismo de datos y la verificación de fuentes son herramientas esenciales para combatir la viralidad de lo falso.
+                </p>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        TABLA COMPARATIVA
+        ============================================================ -->
+        <section class="section fade-up">
+            <div class="section-title">
+                Tabla comparativa
+                <span class="badge-section">Viral vs Real</span>
+            </div>
+            <div class="tabla-comparativa">
+                <div class="col">
+                    <div class="col-header">
+                        <span class="icono">📢</span> Información viral
+                    </div>
+                    <div class="fila">
+                        <span class="label">“Habrá paro armado”</span>
+                        <span class="value">Se anunciaba un bloqueo general en Córdoba y Sucre.</span>
+                    </div>
+                    <div class="fila">
+                        <span class="label">“Habló el Clan del Golfo”</span>
+                        <span class="value">El panfleto atribuía la orden a la organización criminal.</span>
+                    </div>
+                    <div class="fila">
+                        <span class="label">“Documento oficial”</span>
+                        <span class="value">El panfleto simulaba un comunicado con sellos y firmas.</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="col-header">
+                        <span class="icono">✅</span> Hechos verificados
+                    </div>
+                    <div class="fila">
+                        <span class="label">No existe evidencia oficial</span>
+                        <span class="value">La Policía desmintió la autenticidad del documento.</span>
+                    </div>
+                    <div class="fila">
+                        <span class="label">El panfleto era apócrifo</span>
+                        <span class="value">No coincidía con el lenguaje ni formato del grupo.</span>
+                    </div>
+                    <div class="fila">
+                        <span class="label">Alerta de seguridad real</span>
+                        <span class="value">Contexto de riesgo, pero no validaba el contenido falso.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        RECOMENDACIONES
+        ============================================================ -->
+        <section class="section fade-up">
+            <div class="section-title">
+                Recomendaciones
+                <span class="badge-section">Buenas prácticas</span>
+            </div>
+            <div class="recom-grid">
+                <div class="recom-card">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    <h4>No compartir cadenas</h4>
+                    <p>Evita reenviar mensajes sin verificar su origen.</p>
+                </div>
+                <div class="recom-card">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    <h4>Consultar fuentes oficiales</h4>
+                    <p>Acude a canales de gobierno y medios reconocidos.</p>
+                </div>
+                <div class="recom-card">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    <h4>Verificar antes de compartir</h4>
+                    <p>Tómate un minuto para contrastar la información.</p>
+                </div>
+                <div class="recom-card">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    <h4>Buscar en varios medios</h4>
+                    <p>Si solo un medio lo publica, desconfía.</p>
+                </div>
+                <div class="recom-card">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    <h4>Desconfiar de imágenes sin contexto</h4>
+                    <p>Los memes y capturas suelen ser manipulados.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        FUENTES CONSULTADAS (SECCIÓN REEMPLAZADA)
+        ============================================================ -->
+        <section class="section fade-up">
+            <div class="section-title">
+                Fuentes consultadas
+                <span class="badge-section">Enlaces</span>
+            </div>
+            <div class="fuentes-grid">
+
+                <!-- Fuente 1: Infobae Colombia -->
+                <div class="fuente-card">
+                    <div class="header">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7zm4-3h2v10h-2zm4 6h2v4h-2z"/></svg>
+                        <span class="nombre">Infobae Colombia</span>
+                    </div>
+                    <span class="tipo">Noticia analizada</span>
+                    <p class="descripcion">
+                        Noticia principal utilizada para realizar el fact-checking. Explica que la Policía Nacional confirmó que el panfleto era falso y detalla el contexto de seguridad tras la muerte de alias "Chirimoya".
+                    </p>
+                    <a class="btn-enlace" href="https://www.infobae.com/colombia/2025/04/22/desmienten-panfleto-sobre-supuesto-paro-armado-en-cordoba-y-sucre-pero-se-mantiene-alerta-maxima/" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+                        Visitar fuente
+                    </a>
+                </div>
+
+                <!-- Fuente 2: Policía Nacional de Colombia -->
+                <div class="fuente-card">
+                    <div class="header">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        <span class="nombre">Policía Nacional de Colombia</span>
+                    </div>
+                    <span class="tipo">Fuente oficial</span>
+                    <p class="descripcion">
+                        Portal oficial de la Policía Nacional utilizado para contrastar la información y consultar comunicados institucionales.
+                    </p>
+                    <a class="btn-enlace" href="https://www.policia.gov.co/" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+                        Visitar fuente
+                    </a>
+                </div>
+
+                <!-- Fuente 3: W Radio Colombia -->
+                <div class="fuente-card">
+                    <div class="header">
+                        <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                        <span class="nombre">W Radio Colombia</span>
+                    </div>
+                    <span class="tipo">Medio de comunicación</span>
+                    <p class="descripcion">
+                        Confirma que la Policía de Córdoba calificó el documento como apócrifo y explica por qué el panfleto no corresponde a un comunicado auténtico.
+                    </p>
+                    <a class="btn-enlace" href="https://www.wradio.com.co/2025/04/22/autoridades-desmienten-panfleto-sobre-supuesto-paro-armado-en-cordoba-y-sucre/" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+                        Visitar fuente
+                    </a>
+                </div>
+
+                <!-- Fuente 4: Caracol Radio -->
+                <div class="fuente-card">
+                    <div class="header">
+                        <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                        <span class="nombre">Caracol Radio</span>
+                    </div>
+                    <span class="tipo">Medio de comunicación</span>
+                    <p class="descripcion">
+                        Informa sobre el consejo extraordinario de seguridad y las medidas adoptadas por las autoridades tras la circulación del panfleto falso.
+                    </p>
+                    <a class="btn-enlace" href="https://caracol.com.co/2025/04/07/la-policia-descarta-autenticidad-de-panfleto-sobre-paro-armado-en-cordoba-y-sucre/" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+                        Visitar fuente
+                    </a>
+                </div>
+
+                <!-- Fuente 5: Documento oficial de la Policía de Córdoba -->
+                <div class="fuente-card">
+                    <div class="header">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                        <span class="nombre">Documento oficial de la Policía de Córdoba</span>
+                    </div>
+                    <span class="tipo">Comunicado oficial</span>
+                    <p class="descripcion">
+                        Comunicado institucional citado por diferentes medios donde se explica que el panfleto era apócrifo y se invita a la ciudadanía a no difundir información sin verificar.
+                    </p>
+                    <a class="btn-enlace" href="https://www.wradio.com.co/2025/04/07/documento-que-advierte-sobre-supuesto-paro-armado-es-falso-policia-en-cordoba/" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+                        Visitar fuente
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================================
+        CONCLUSIÓN
+        ============================================================ -->
+        <section class="section fade-up">
+            <div class="section-title">
+                Conclusión
+            </div>
+            <div class="conclusion-box">
+                <h3>🔍 Verdad vs Viralidad</h3>
+                <p>
+                    El panfleto que anunciaba un supuesto <strong>paro armado</strong> en Córdoba y Sucre fue <strong>desmentido por las autoridades</strong>. La Policía Nacional confirmó que el documento era apócrifo y no correspondía a los comunicados del Clan del Golfo.
+                </p>
+                <p>
+                    Sin embargo, la <strong>alerta de seguridad</strong> sí era real debido al contexto de conflicto armado y las posibles represalias tras la muerte de alias "Chirimoya". Este caso demuestra la <strong>diferencia entre viralidad y veracidad</strong>: un contenido falso puede generar pánico real.
+                </p>
+                <p>
+                    La <strong>verificación</strong> es indispensable antes de compartir cualquier información en entornos digitales. El fact-checking no solo combate la desinformación, sino que protege la integridad de las personas y fortalece la democracia.
+                </p>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        FOOTER
+        ============================================================ -->
+        <footer class="footer fade-up">
+            <p class="nota">
+                <strong>Nota académica:</strong> Esta pieza fue elaborada como ejercicio para la asignatura <strong>Gobernanza de la Inteligencia Artificial</strong>, dentro del proyecto <em>“Diseño de una estrategia integral de comunicación en entornos mediados por IA”</em>.
+            </p>
+            <p style="margin-top: 0.8rem; font-size: 0.8rem; color: #94a3b8;">
+                © 2025 · Fact-Checking independiente · Todos los derechos reservados.
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- ============================================================
+    JAVASCRIPT (animaciones fade-up + botón top)
+    ============================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ---------- FADE-UP ----------
+            const elementos = document.querySelectorAll('.fade-up');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            elementos.forEach(el => {
+                observer.observe(el);
+                // Si ya está visible, activar
+                const rect = el.getBoundingClientRect();
+                const winHeight = window.innerHeight || document.documentElement.clientHeight;
+                if (rect.top < winHeight * 0.9) {
+                    el.classList.add('visible');
+                    observer.unobserve(el);
+                }
+            });
+
+            // ---------- BOTÓN VOLVER ARRIBA ----------
+            const btnTop = document.getElementById('btnTop');
+
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 400) {
+                    btnTop.classList.add('visible');
+                } else {
+                    btnTop.classList.remove('visible');
+                }
+            });
+
+            btnTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
